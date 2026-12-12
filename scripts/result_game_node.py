@@ -32,8 +32,8 @@ class ResultGameNode(object):
     def _report(self):
         """Final message + service client call."""
         username = self._user.username
-        rospy.loginfo('=== GAME OVER === Player: %s | Final score: %d',
-                      username, self._final_score)
+        rospy.loginfo('=== GAME OVER === Player: %s (%s) | Final score: %d',
+                      self._user.name, username, self._final_score)
         try:
             rospy.wait_for_service('/user_score', timeout=5.0)
             ask_score = rospy.ServiceProxy('/user_score', GetUserScore)
