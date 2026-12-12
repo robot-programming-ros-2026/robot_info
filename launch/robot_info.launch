@@ -7,13 +7,15 @@
         <param name="change_player_color" value="2" />
     </node>
 
-    <!-- Keyboard node (opens its own small window) -->
-    <node pkg="robot_info" type="control_node.py" name="control_node" output="screen" />
+    <!-- Keyboard node (opens its own small window).
+         respawn="true": if that window is closed by mistake, it opens again -->
+    <node pkg="robot_info" type="control_node.py" name="control_node" output="screen"
+          respawn="true" respawn_delay="1" />
 
     <!-- Client node: waits for the final score and asks /user_score -->
     <node pkg="robot_info" type="result_game_node.py" name="result_game_node" output="screen" />
 
     <!-- This node reads from the terminal, so it needs its own terminal window (xterm) -->
     <node pkg="robot_info" type="info_user_node.py" name="info_user_node" output="screen"
-          launch-prefix="xterm -e" />
+          launch-prefix="xterm -en UTF-8 -fa Monospace -fs 14 -e" />
 </launch>
