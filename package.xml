@@ -4,7 +4,7 @@
   <version>0.0.1</version>
   <description>Purple Dodger game controlled through ROS1 nodes</description>
 
-  <maintainer email="alumno@example.com">Group Robot Programming</maintainer>
+  <maintainer email="100551078@alumnos.uc3m.es">Group Robot Programming</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>catkin</buildtool_depend>
