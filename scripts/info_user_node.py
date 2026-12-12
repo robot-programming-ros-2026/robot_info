@@ -39,7 +39,7 @@ class InfoUserNode(object):
     def _ask_age(self):
         while not rospy.is_shutdown():
             value = input('Age: ').strip()
-            if value.isdigit() and 1 <= int(value) <= 120:
+            if value.isdecimal() and 1 <= int(value) <= 120:
                 return int(value)
             print('  Invalid age: enter a whole number between 1 and 120.')
 
