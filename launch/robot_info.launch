@@ -1,0 +1,19 @@
+<launch>
+    <!-- Complete Purple Dodger game (ROS1 Noetic) -->
+
+    <!-- Main game node. required="true": closing the game window stops everything -->
+    <node pkg="robot_info" type="game_node.py" name="game_node" output="screen" required="true">
+        <!-- private parameter /game_node/change_player_color: 1 Red, 2 Purple, 3 Blue -->
+        <param name="change_player_color" value="2" />
+    </node>
+
+    <!-- Keyboard node (opens its own small window) -->
+    <node pkg="robot_info" type="control_node.py" name="control_node" output="screen" />
+
+    <!-- Client node: waits for the final score and asks /user_score -->
+    <node pkg="robot_info" type="result_game_node.py" name="result_game_node" output="screen" />
+
+    <!-- This node reads from the terminal, so it needs its own terminal window (xterm) -->
+    <node pkg="robot_info" type="info_user_node.py" name="info_user_node" output="screen"
+          launch-prefix="xterm -e" />
+</launch>

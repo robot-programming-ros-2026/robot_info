@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>robot_info</name>
+  <version>0.0.1</version>
+  <description>Purple Dodger game controlled through ROS1 nodes</description>
+
+  <maintainer email="alumno@example.com">Group Robot Programming</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>robotinfo_msgs</depend>
+</package>
